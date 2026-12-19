@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How speak 영어 | 하우스픽 영어교습소 훈련자료</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Pretendard Font -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    body {
+      font-family: 'Pretendard', 'NanumSquare', 'Apple SD Gothic Neo', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.28s ease-out forwards;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.25); }
+    }
+    .live-dot {
+      animation: pulseDot 1.6s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-50 via-stone-50 to-indigo-50/40 text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- ==================== 1. 테스트 로그인 화면 ==================== -->
+  <div id="loginView" class="hidden min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-xl border border-slate-200/80 overflow-hidden animate-fade-up">
+      <!-- 상단 브랜드 헤더 -->
+      <div class="bg-gradient-to-r from-indigo-600 to-blue-600 px-7 py-8 text-center text-white relative overflow-hidden">
+        <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center shadow-inner">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            <path d="M8 10h8"></path>
+            <path d="M8 14h5"></path>
+          </svg>
+        </div>
+        <h1 class="text-2xl font-black tracking-tight">How speak 영어</h1>
+        <p class="text-sm font-medium text-indigo-100 mt-1">하우스픽 영어교습소 훈련자료</p>
+      </div>
+
+      <!-- 로그인 폼 -->
+      <form id="loginForm" onsubmit="handleLogin(event)" class="p-7 space-y-5">
+        <div>
+          <label for="studentNameInput" class="block text-xs font-bold text-slate-600 mb-1.5">학생 이름</label>
+          <input id="studentNameInput" type="text" required placeholder="예: 김민준"
+            class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition" />
+        </div>
+
+        <div>
+          <label for="studentLevelSelect" class="block text-xs font-bold text-slate-600 mb-1.5">반 선택</label>
+          <select id="studentLevelSelect" required
+            class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition cursor-pointer">
+            <option value="Baby (5-6세)">Baby (5-6세)</option>
+            <option value="Young Boy (7-10세)">Young Boy (7-10세)</option>
+            <option value="Boy (초1-3)" selected>Boy (초1-3)</option>
+            <option value="Gentleman (초2-6)">Gentleman (초2-6)</option>
+            <option value="Speaker (초5-중등)">Speaker (초5-중등)</option>
+            <option value="Native">Native</option>
+          </select>
+        </div>
+
+        <button type="submit"
+          class="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-extrabold text-sm shadow-md shadow-indigo-200 transition">
+          입장하기 →
+        </button>
+
+        <div class="pt-2 text-center">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-[11px] font-semibold text-slate-500">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            테스트 로그인 모드 (추후 Firebase 연동 가능)
+          </span>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 2. 메인 대문 포털 화면 ==================== -->
+  <div id="dashboardView" class="hidden min-h-screen flex flex-col">
+
+    <!-- 상단 헤더 -->
+    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <!-- 좌측: 브랜드 -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-600 text-white flex items-center justify-center shadow-sm shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-black text-slate-900 leading-tight tracking-tight">How speak 영어</h1>
+            <p class="text-[11px] sm:text-xs font-semibold text-slate-500 leading-tight">하우스픽 영어교습소 훈련자료</p>
+          </div>
+        </div>
+
+        <!-- 우측: 학생 정보 + 액션 버튼 -->
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- 로그인 학생 배지 -->
+          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 border border-indigo-100 text-xs font-bold text-indigo-800">
+            <span>🎓</span>
+            <span id="headerStudentName">학생</span>
+            <span class="text-indigo-300">|</span>
+            <span id="headerStudentLevel" class="text-indigo-600 font-semibold">반</span>
+          </div>
+
+          <!-- 앱 설치 안내 -->
+          <button onclick="openModal('pwaModal')"
+            class="px-3 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold transition flex items-center gap-1">
+            <span>📱</span>
+            <span class="hidden sm:inline">앱 설치 안내</span>
+          </button>
+
+          <!-- 선생님 설정 -->
+          <button onclick="requestTeacherSettings()"
+            class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition flex items-center gap-1 shadow-xs">
+            <span>⚙️</span>
+            <span>선생님 설정</span>
+          </button>
+
+          <!-- 로그아웃 -->
+          <button onclick="handleLogout()"
+            class="px-3 py-2 rounded-xl bg-white hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 border border-slate-200 text-slate-500 text-xs font-bold transition">
+            로그아웃
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 메인 콘텐츠 -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+      <!-- 오늘의 공지 배너 -->
+      <section class="bg-white rounded-2xl border border-amber-200/80 bg-gradient-to-r from-amber-50/90 via-white to-white p-4 sm:p-5 shadow-xs flex items-start sm:items-center gap-3.5 animate-fade-up">
+        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-lg shrink-0">📢</div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-2 mb-0.5">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-700 bg-amber-100/80 px-2 py-0.5 rounded-md">오늘의 공지</span>
+          </div>
+          <p id="noticeBannerText" class="text-sm sm:text-base font-bold text-slate-800 leading-snug break-keep">
+            오늘도 입이 기억할 때까지! 하우스픽 훈련을 시작해 볼까요?
+          </p>
+        </div>
+      </section>
+
+      <!-- 4개 앱 연결 카드 그리드 (2x2) -->
+      <section>
+        <div class="flex items-center justify-between mb-3.5 px-1">
+          <h2 class="text-sm sm:text-base font-extrabold text-slate-800">훈련 프로그램 선택</h2>
+          <span class="hidden md:inline-flex items-center gap-1.5 text-xs text-slate-400 font-medium">
+            키보드 <kbd class="px-1.5 py-0.5 bg-white border border-slate-200 rounded font-mono text-slate-600 font-bold">1</kbd> ~ <kbd class="px-1.5 py-0.5 bg-white border border-slate-200 rounded font-mono text-slate-600 font-bold">4</kbd> 빠른 실행
+          </span>
+        </div>
+
+        <div id="appGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+          <!-- JS로 4개 카드 렌더링 -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="py-5 text-center text-xs text-slate-400 border-t border-slate-200/60 bg-white/50">
+      <p class="font-semibold text-slate-500">How speak 영어 · 하우스픽 영어교습소</p>
+      <p class="mt-0.5">링크 연결 및 공지 수정은 우측 상단 [선생님 설정]에서 관리할 수 있습니다.</p>
+    </footer>
+  </div>
+
+  <!-- ==================== 3. 모달: 링크 미연결 안내 ==================== -->
+  <div id="unlinkedModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-sm p-6 text-center animate-fade-up">
+      <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-slate-100 text-slate-600 flex items-center justify-center text-2xl">🔗</div>
+      <h3 id="unlinkedAppTitle" class="text-base font-extrabold text-slate-900 mb-1.5">앱 링크 연결 필요</h3>
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5 break-keep">
+        아직 앱 링크가 연결되지 않았습니다.<br />
+        우측 상단 <strong>[선생님 설정]</strong>에서 네틀리파이/버셀 주소를 입력해 주세요.
+      </p>
+      <div class="flex items-center gap-2">
+        <button onclick="closeModal('unlinkedModal')"
+          class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+          닫기
+        </button>
+        <button onclick="closeModal('unlinkedModal'); requestTeacherSettings();"
+          class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition shadow-sm">
+          선생님 설정 열기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 4. 모달: 선생님 PIN 확인 ==================== -->
+  <div id="pinModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-xs p-6 animate-fade-up">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-base font-extrabold text-slate-900">🔒 선생님 인증</h3>
+        <button onclick="closeModal('pinModal')" class="text-slate-400 hover:text-slate-700 font-bold px-1.5">✕</button>
+      </div>
+      <p class="text-xs text-slate-500 mb-4">
+        설정을 변경하려면 PIN 번호를 입력하세요.<br />
+        <span class="text-indigo-600 font-semibold">(초기 기본 비밀번호: 1234)</span>
+      </p>
+      <form onsubmit="verifyPin(event)" class="space-y-3">
+        <input id="pinInput" type="password" inputmode="numeric" maxlength="10" placeholder="PIN 번호 입력"
+          class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-center text-lg tracking-widest font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        <p id="pinErrorMsg" class="hidden text-xs font-bold text-rose-600 text-center">비밀번호가 일치하지 않습니다.</p>
+        <button type="submit"
+          class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
+          확인
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 5. 모달: 선생님 설정 (링크/공지 관리) ==================== -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden animate-fade-up">
+      <!-- 모달 헤더 -->
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between shrink-0">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">⚙️ 선생님 설정 (링크 및 공지 관리)</h3>
+          <p class="text-xs text-slate-500">4개의 앱 주소(Netlify/Vercel)와 오늘의 공지를 관리합니다.</p>
+        </div>
+        <button onclick="closeModal('settingsModal')" class="text-slate-400 hover:text-slate-700 text-lg font-bold px-2">✕</button>
+      </div>
+
+      <!-- 모달 본문 (스크롤) -->
+      <div class="p-6 overflow-y-auto space-y-6 flex-1">
+
+        <!-- 1. 오늘의 공지 -->
+        <div>
+          <label for="settingNoticeInput" class="block text-xs font-extrabold text-slate-700 mb-1.5">📢 오늘의 공지 내용</label>
+          <input id="settingNoticeInput" type="text"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            placeholder="학부모와 학생들에게 보여줄 공지사항을 입력하세요." />
+        </div>
+
+        <!-- 2. 4개 앱 링크 설정 -->
+        <div class="space-y-3.5">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-extrabold text-slate-700">🔗 4개 앱 링크 연결 (Netlify / Vercel 주소)</label>
+            <span class="text-[11px] text-slate-400">비워두면 '링크 설정 필요'로 표시됩니다.</span>
+          </div>
+
+          <div id="settingsAppList" class="space-y-3">
+            <!-- JS로 4개 앱 입력 폼 생성 -->
+          </div>
+        </div>
+
+        <!-- 3. 선생님 PIN 변경 -->
+        <div class="pt-2 border-t border-slate-100">
+          <label for="settingPinInput" class="block text-xs font-extrabold text-slate-700 mb-1.5">🔒 선생님 PIN 번호 변경</label>
+          <input id="settingPinInput" type="text" maxlength="10"
+            class="w-44 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            placeholder="예: 1234" />
+        </div>
+
+        <!-- 4. 학부모 배포용 코드 복사 & 백업/복원 -->
+        <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-100 space-y-3">
+          <div>
+            <h4 class="text-xs font-extrabold text-indigo-900">🚀 학부모 배포용 설정 반영 (중요)</h4>
+            <p class="text-[11px] text-indigo-700/90 mt-0.5 leading-relaxed">
+              여기서 저장한 내용은 현재 브라우저에만 저장됩니다. 모든 학부모님께 이 링크들이 바로 보이게 하려면, 아래 버튼으로 설정 코드를 복사해 <code>index.html</code> 상단의 <code>DEFAULT_CONFIG</code>에 붙여넣은 뒤 네틀리파이에 다시 올려주세요.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="copyDeployConfigCode()"
+              class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition shadow-xs">
+              📋 학부모 배포용 설정 코드 복사
+            </button>
+            <button type="button" onclick="exportConfigJson()"
+              class="px-3 py-2 rounded-xl bg-white hover:bg-slate-100 border border-indigo-200 text-indigo-800 text-xs font-bold transition">
+              💾 설정 백업 (JSON)
+            </button>
+            <label class="px-3 py-2 rounded-xl bg-white hover:bg-slate-100 border border-indigo-200 text-indigo-800 text-xs font-bold transition cursor-pointer">
+              📂 설정 복원
+              <input type="file" accept=".json" onchange="importConfigJson(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 모달 푸터 -->
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2 shrink-0">
+        <button onclick="closeModal('settingsModal')"
+          class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-600 text-xs font-bold transition">
+          취소
+        </button>
+        <button onclick="saveTeacherSettings()"
+          class="px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition shadow-sm">
+          저장하기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 6. 모달: 학부모 PWA 앱 설치 안내 ==================== -->
+  <div id="pwaModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden animate-fade-up">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900">📱 홈 화면에 앱 추가하기</h3>
+          <p class="text-xs text-slate-500">바탕화면에 아이콘을 두면 앱처럼 바로 열 수 있습니다.</p>
+        </div>
+        <button onclick="closeModal('pwaModal')" class="text-slate-400 hover:text-slate-700 text-lg font-bold px-2">✕</button>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <!-- 아이폰 안내 -->
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-lg">🍎</span>
+            <h4 class="text-sm font-extrabold text-slate-800">아이폰 (Safari)</h4>
+          </div>
+          <ol class="text-xs text-slate-600 space-y-1.5 list-decimal list-inside leading-relaxed">
+            <li><strong>Safari(사파리)</strong> 브라우저로 이 링크를 엽니다.</li>
+            <li>화면 하단 중앙의 <strong>공유 버튼 (⬆️)</strong>을 누릅니다.</li>
+            <li>메뉴를 내려 <strong>'홈 화면에 추가'</strong>를 누르고 추가합니다.</li>
+          </ol>
+        </div>
+
+        <!-- 안드로이드 안내 -->
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-lg">🤖</span>
+            <h4 class="text-sm font-extrabold text-slate-800">안드로이드 (Chrome)</h4>
+          </div>
+          <ol class="text-xs text-slate-600 space-y-1.5 list-decimal list-inside leading-relaxed">
+            <li><strong>Chrome(크롬)</strong> 브라우저로 이 링크를 엽니다.</li>
+            <li>우측 상단의 <strong>점 3개 메뉴 (⋮)</strong>를 누릅니다.</li>
+            <li><strong>'홈 화면에 추가'</strong> 또는 <strong>'앱 설치'</strong>를 누릅니다.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 text-right">
+        <button onclick="closeModal('pwaModal')"
+          class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+          확인
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 토스트 알림 -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900/95 text-white text-xs sm:text-sm font-semibold shadow-xl opacity-0 pointer-events-none transition-all duration-300 translate-y-2 whitespace-nowrap">
+    알림 메시지
+  </div>
+
+  <!-- ==================== 7. JavaScript 로직 ==================== -->
+  <script>
+    /* =========================================================================
+     * [초보자용 핵심 설정 영역 - DEFAULT_CONFIG]
+     * 학부모님께 배포하기 전, 아래 4개 앱의 url: "" 안에
+     * Netlify 또는 Vercel 주소를 붙여넣고 저장하면 모든 기기에 바로 적용됩니다.
+     * 예: url: "https://howspeak-phonics.netlify.app"
+     *
+     * ※ 추후 Firebase 회원가입/로그인 연동 위치:
+     *    아래 handleLogin() 함수를 Firebase Authentication 코드로 교체하시면 됩니다.
+     * ========================================================================= */
+    const DEFAULT_CONFIG = {
+      notice: "오늘도 입이 기억할 때까지! 하우스픽 훈련을 시작해 볼까요?",
+      teacherPin: "1234",
+      apps: [
+        {
+          id: "phonics",
+          title: "하우스픽 파닉스",
+          subtitle: "소리 · 단어 · 파닉스 집중 훈련",
+          url: "", // ← 여기에 파닉스 웹앱 주소를 붙여넣으세요
+          openInNewTab: true,
+          theme: "emerald",
+          actionLabel: "학습 시작하기",
+          isLive: false
+        },
+        {
+          id: "grammar",
+          title: "하우스픽 그래머",
+          subtitle: "문장 구조 · 패턴 스피킹 훈련",
+          url: "", // ← 여기에 그래머 웹앱 주소를 붙여넣으세요
+          openInNewTab: true,
+          theme: "indigo",
+          actionLabel: "학습 시작하기",
+          isLive: false
+        },
+        {
+          id: "reading",
+          title: "하우스픽 리딩",
+          subtitle: "단계별 스토리 읽기 · 어휘 훈련",
+          url: "", // ← 여기에 리딩 웹앱 주소를 붙여넣으세요
+          openInNewTab: true,
+          theme: "amber",
+          actionLabel: "학습 시작하기",
+          isLive: false
+        },
+        {
+          id: "live",
+          title: "라이브 화상수업",
+          subtitle: "선생님과 1:1 실시간 영상 수업실",
+          url: "", // ← 여기에 화상수업실(분할 창 모드) 주소를 붙여넣으세요
+          openInNewTab: true,
+          theme: "rose",
+          actionLabel: "수업실 입장하기",
+          isLive: true
+        }
+      ]
+    };
+
+    // ---------------- 상수 & 상태 관리 ----------------
+    const STORAGE_CONFIG_KEY = 'howspeak_portal_config_v1';
+    const STORAGE_SESSION_KEY = 'howspeak_portal_student_v1';
+
+    let appConfig = null;
+    let studentSession = null;
+
+    // 테마별 스타일 매핑 (Tailwind 클래스 정적 선언)
+    const THEME_STYLES = {
+      emerald: {
+        cardBorder: 'hover:border-emerald-300',
+        iconBg: 'bg-emerald-100 text-emerald-700',
+        btnBg: 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-emerald-100',
+        accentBar: 'from-emerald-500 to-teal-500',
+        icon: '🔤'
+      },
+      indigo: {
+        cardBorder: 'hover:border-indigo-300',
+        iconBg: 'bg-indigo-100 text-indigo-700',
+        btnBg: 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-indigo-100',
+        accentBar: 'from-indigo-500 to-blue-500',
+        icon: '🧩'
+      },
+      amber: {
+        cardBorder: 'hover:border-amber-300',
+        iconBg: 'bg-amber-100 text-amber-700',
+        btnBg: 'bg-amber-500 hover:bg-amber-600 text-white shadow-amber-100',
+        accentBar: 'from-amber-400 to-orange-500',
+        icon: '📖'
+      },
+      rose: {
+        cardBorder: 'hover:border-rose-300',
+        iconBg: 'bg-rose-100 text-rose-700',
+        btnBg: 'bg-rose-600 hover:bg-rose-700 text-white shadow-rose-100',
+        accentBar: 'from-rose-500 to-pink-500',
+        icon: '📹'
+      }
+    };
+
+    // ---------------- 데이터 로드 ----------------
+    function loadConfig() {
+      try {
+        const saved = localStorage.getItem(STORAGE_CONFIG_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          // 기본 구조와 안전하게 병합
+          appConfig = {
+            notice: parsed.notice ?? DEFAULT_CONFIG.notice,
+            teacherPin: parsed.teacherPin || DEFAULT_CONFIG.teacherPin,
+            apps: DEFAULT_CONFIG.apps.map(defApp => {
+              const found = Array.isArray(parsed.apps) ? parsed.apps.find(a => a.id === defApp.id) : null;
+              return found ? { ...defApp, url: found.url || '', openInNewTab: found.openInNewTab !== false } : { ...defApp };
+            })
+          };
+          return;
+        }
+      } catch (e) {
+        console.error('설정 로드 오류:', e);
+      }
+      appConfig = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+    }
+
+    function loadSession() {
+      try {
+        const saved = localStorage.getItem(STORAGE_SESSION_KEY);
+        studentSession = saved ? JSON.parse(saved) : null;
+      } catch {
+        studentSession = null;
+      }
+    }
+
+    // ---------------- 토스트 알림 ----------------
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2600);
+    }
+
+    // ---------------- 로그인 / 로그아웃 ----------------
+    // ※ 추후 Firebase 연동 시 이 함수를 Firebase Auth 로그인 로직으로 교체합니다.
+    function handleLogin(e) {
+      e.preventDefault();
+      const name = document.getElementById('studentNameInput').value.trim();
+      const level = document.getElementById('studentLevelSelect').value;
+      if (!name) {
+        showToast('학생 이름을 입력해 주세요.');
+        return;
+      }
+      studentSession = { name, level, loggedInAt: Date.now() };
+      localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(studentSession));
+      renderView();
+      showToast(`${name} 학생, 환영합니다!`);
+    }
+
+    function handleLogout() {
+      localStorage.removeItem(STORAGE_SESSION_KEY);
+      studentSession = null;
+      document.getElementById('studentNameInput').value = '';
+      renderView();
+      showToast('로그아웃 되었습니다.');
+    }
+
+    // ---------------- 화면 렌더링 ----------------
+    function renderView() {
+      const loginView = document.getElementById('loginView');
+      const dashboardView = document.getElementById('dashboardView');
+
+      if (!studentSession) {
+        loginView.classList.remove('hidden');
+        dashboardView.classList.add('hidden');
+      } else {
+        loginView.classList.add('hidden');
+        dashboardView.classList.remove('hidden');
+        document.getElementById('headerStudentName').textContent = studentSession.name;
+        document.getElementById('headerStudentLevel').textContent = studentSession.level;
+        renderDashboard();
+      }
+    }
+
+    function renderDashboard() {
+      document.getElementById('noticeBannerText').textContent = appConfig.notice || DEFAULT_CONFIG.notice;
+
+      const grid = document.getElementById('appGrid');
+      grid.innerHTML = '';
+
+      appConfig.apps.forEach((app, idx) => {
+        const theme = THEME_STYLES[app.theme] || THEME_STYLES.indigo;
+        const isConnected = Boolean(app.url && app.url.trim());
+
+        const card = document.createElement('div');
+        card.onclick = () => launchApp(idx);
+        card.className = `group relative bg-white rounded-3xl border border-slate-200/90 ${theme.cardBorder} shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200 p-5 sm:p-6 cursor-pointer flex flex-col justify-between overflow-hidden animate-fade-up`;
+
+        card.innerHTML = `
+          <!-- 상단 컬러 포인트 바 -->
+          <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r ${theme.accentBar}"></div>
+
+          <div>
+            <!-- 카드 상단: 아이콘 + 상태 배지 + 단축키 -->
+            <div class="flex items-start justify-between gap-2 mb-4 pt-1">
+              <div class="w-13 h-13 w-12 h-12 rounded-2xl ${theme.iconBg} flex items-center justify-center text-2xl shadow-xs group-hover:scale-105 transition-transform">
+                ${theme.icon}
+              </div>
+
+              <div class="flex items-center gap-1.5">
+                ${
+                  app.isLive
+                    ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-black tracking-wide">
+                         <span class="w-1.5 h-1.5 rounded-full bg-rose-600 live-dot"></span>LIVE
+                       </span>`
+                    : ''
+                }
+                ${
+                  isConnected
+                    ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold">
+                         ● 연결 완료
+                       </span>`
+                    : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-500 text-[11px] font-bold">
+                         ○ 링크 설정 필요
+                       </span>`
+                }
+                <kbd class="hidden md:inline-flex items-center justify-center w-6 h-6 rounded-lg bg-slate-50 border border-slate-200 text-[11px] font-mono font-bold text-slate-400">
+                  ${idx + 1}
+                </kbd>
+              </div>
+            </div>
+
+            <!-- 제목 및 설명 -->
+            <h3 class="text-lg sm:text-xl font-black text-slate-900 tracking-tight mb-1">${app.title}</h3>
+            <p class="text-xs sm:text-sm font-medium text-slate-500 leading-relaxed mb-5">${app.subtitle}</p>
+          </div>
+
+          <!-- 하단 액션 버튼 -->
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+            <span class="text-[11px] font-semibold text-slate-400 truncate max-w-[45%]">
+              ${isConnected ? (app.openInNewTab ? '새 탭에서 열림' : '현재 창에서 열림') : '선생님 설정에서 연결'}
+            </span>
+            <button type="button"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition shadow-sm flex items-center gap-1.5 ${
+                isConnected ? theme.btnBg : 'bg-slate-100 text-slate-500 group-hover:bg-slate-200'
+              }">
+              <span>${app.actionLabel}</span>
+              <span>→</span>
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // ---------------- 앱 실행 ----------------
+    function normalizeUrl(raw) {
+      let url = (raw || '').trim();
+      if (!url) return '';
+      if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+      return url;
+    }
+
+    function launchApp(index) {
+      const app = appConfig.apps[index];
+      if (!app) return;
+
+      const url = normalizeUrl(app.url);
+      if (!url) {
+        document.getElementById('unlinkedAppTitle').textContent = `[${app.title}] 링크 연결 필요`;
+        openModal('unlinkedModal');
+        return;
+      }
+
+      if (app.openInNewTab) {
+        window.open(url, '_blank', 'noopener,noreferrer');
+      } else {
+        window.location.href = url;
+      }
+    }
+
+    // ---------------- 모달 공통 제어 ----------------
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function isAnyModalOpen() {
+      return ['unlinkedModal', 'pinModal', 'settingsModal', 'pwaModal'].some(
+        id => !document.getElementById(id).classList.contains('hidden')
+      );
+    }
+
+    // ---------------- 선생님 PIN & 설정 ----------------
+    function requestTeacherSettings() {
+      document.getElementById('pinInput').value = '';
+      document.getElementById('pinErrorMsg').classList.add('hidden');
+      openModal('pinModal');
+      setTimeout(() => document.getElementById('pinInput').focus(), 80);
+    }
+
+    function verifyPin(e) {
+      e.preventDefault();
+      const entered = document.getElementById('pinInput').value.trim();
+      const currentPin = appConfig.teacherPin || '1234';
+
+      if (entered === currentPin) {
+        closeModal('pinModal');
+        openSettingsModal();
+      } else {
+        document.getElementById('pinErrorMsg').classList.remove('hidden');
+        document.getElementById('pinInput').select();
+      }
+    }
+
+    function openSettingsModal() {
+      document.getElementById('settingNoticeInput').value = appConfig.notice || '';
+      document.getElementById('settingPinInput').value = appConfig.teacherPin || '1234';
+
+      const container = document.getElementById('settingsAppList');
+      container.innerHTML = '';
+
+      appConfig.apps.forEach((app, idx) => {
+        const theme = THEME_STYLES[app.theme] || THEME_STYLES.indigo;
+        const row = document.createElement('div');
+        row.className = 'p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2';
+        row.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-slate-800 flex items-center gap-1.5">
+              <span>${theme.icon}</span>
+              <span>${idx + 1}. ${app.title}</span>
+            </span>
+            <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-600 cursor-pointer">
+              <input id="settingNewTab-${app.id}" type="checkbox" ${app.openInNewTab ? 'checked' : ''}
+                class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+              <span>새 탭으로 열기</span>
+            </label>
+          </div>
+          <input id="settingUrl-${app.id}" type="url" value="${app.url || ''}"
+            placeholder="https://예시-주소.netlify.app"
+            class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs sm:text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        `;
+        container.appendChild(row);
+      });
+
+      openModal('settingsModal');
+    }
+
+    function collectSettingsFromForm() {
+      const notice = document.getElementById('settingNoticeInput').value.trim() || DEFAULT_CONFIG.notice;
+      const teacherPin = document.getElementById('settingPinInput').value.trim() || '1234';
+      const apps = appConfig.apps.map(app => {
+        const rawUrl = document.getElementById(`settingUrl-${app.id}`).value.trim();
+        const openInNewTab = document.getElementById(`settingNewTab-${app.id}`).checked;
+        return {
+          ...app,
+          url: rawUrl ? normalizeUrl(rawUrl) : '',
+          openInNewTab
+        };
+      });
+      return { notice, teacherPin, apps };
+    }
+
+    function saveTeacherSettings() {
+      appConfig = collectSettingsFromForm();
+      localStorage.setItem(STORAGE_CONFIG_KEY, JSON.stringify(appConfig));
+      renderDashboard();
+      closeModal('settingsModal');
+      showToast('설정이 저장되었습니다!');
+    }
+
+    // ---------------- 배포용 코드 복사 / JSON 백업·복원 ----------------
+    function copyDeployConfigCode() {
+      const latest = collectSettingsFromForm();
+      const snippet = `const DEFAULT_CONFIG = ${JSON.stringify(latest, null, 2)};`;
+
+      const temp = document.createElement('textarea');
+      temp.value = snippet;
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast('학부모 배포용 DEFAULT_CONFIG 코드가 복사되었습니다!');
+      } catch {
+        showToast('복사에 실패했습니다.');
+      }
+      document.body.removeChild(temp);
+    }
+
+    function exportConfigJson() {
+      const latest = collectSettingsFromForm();
+      const blob = new Blob([JSON.stringify(latest, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'howspeak-portal-config.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('설정 백업 파일(JSON)을 다운로드했습니다.');
+    }
+
+    function importConfigJson(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (evt) {
+        try {
+          const parsed = JSON.parse(evt.target.result);
+          if (!parsed || !Array.isArray(parsed.apps)) throw new Error('Invalid format');
+          appConfig = {
+            notice: parsed.notice || DEFAULT_CONFIG.notice,
+            teacherPin: parsed.teacherPin || '1234',
+            apps: DEFAULT_CONFIG.apps.map(defApp => {
+              const found = parsed.apps.find(a => a.id === defApp.id);
+              return found ? { ...defApp, url: found.url || '', openInNewTab: found.openInNewTab !== false } : { ...defApp };
+            })
+          };
+          localStorage.setItem(STORAGE_CONFIG_KEY, JSON.stringify(appConfig));
+          openSettingsModal();
+          renderDashboard();
+          showToast('백업 설정을 성공적으로 복원했습니다!');
+        } catch {
+          showToast('올바른 하우스픽 설정 JSON 파일이 아닙니다.');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    // ---------------- 키보드 단축키 (1~4 빠른 실행, ESC 모달 닫기) ----------------
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        ['unlinkedModal', 'pinModal', 'settingsModal', 'pwaModal'].forEach(closeModal);
+        return;
+      }
+      if (!studentSession || isAnyModalOpen()) return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+
+      if (['1', '2', '3', '4'].includes(e.key)) {
+        e.preventDefault();
+        launchApp(Number(e.key) - 1);
+      }
+    });
+
+    // ---------------- 초기화 ----------------
+    window.onload = function () {
+      loadConfig();
+      loadSession();
+      renderView();
+    };
+  </script>
+</body>
+</html>
