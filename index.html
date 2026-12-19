@@ -365,52 +365,52 @@
      * ※ 추후 Firebase 회원가입/로그인 연동 위치:
      *    아래 handleLogin() 함수를 Firebase Authentication 코드로 교체하시면 됩니다.
      * ========================================================================= */
-    const DEFAULT_CONFIG = {
-      notice: "오늘도 입이 기억할 때까지! 하우스픽 훈련을 시작해 볼까요?",
-      teacherPin: "1234",
-      apps: [
-        {
-          id: "phonics",
-          title: "하우스픽 파닉스",
-          subtitle: "소리 · 단어 · 파닉스 집중 훈련",
-          url: "", // ← 여기에 파닉스 웹앱 주소를 붙여넣으세요
-          openInNewTab: true,
-          theme: "emerald",
-          actionLabel: "학습 시작하기",
-          isLive: false
-        },
-        {
-          id: "grammar",
-          title: "하우스픽 그래머",
-          subtitle: "문장 구조 · 패턴 스피킹 훈련",
-          url: "", // ← 여기에 그래머 웹앱 주소를 붙여넣으세요
-          openInNewTab: true,
-          theme: "indigo",
-          actionLabel: "학습 시작하기",
-          isLive: false
-        },
-        {
-          id: "reading",
-          title: "하우스픽 리딩",
-          subtitle: "단계별 스토리 읽기 · 어휘 훈련",
-          url: "", // ← 여기에 리딩 웹앱 주소를 붙여넣으세요
-          openInNewTab: true,
-          theme: "amber",
-          actionLabel: "학습 시작하기",
-          isLive: false
-        },
-        {
-          id: "live",
-          title: "라이브 화상수업",
-          subtitle: "선생님과 1:1 실시간 영상 수업실",
-          url: "", // ← 여기에 화상수업실(분할 창 모드) 주소를 붙여넣으세요
-          openInNewTab: true,
-          theme: "rose",
-          actionLabel: "수업실 입장하기",
-          isLive: true
-        }
-      ]
-    };
+   const DEFAULT_CONFIG = {
+  "notice": "오늘도 입이 기억할 때까지! 하우스픽 훈련을 시작해 볼까요?",
+  "teacherPin": "1234",
+  "apps": [
+    {
+      "id": "phonics",
+      "title": "하우스픽 파닉스",
+      "subtitle": "소리 · 단어 · 파닉스 집중 훈련",
+      "url": "https://gemini.google.com/share/1d929976e482?social_preview=true&skid=6c61644d-7e84-45cd-a3ae-87c157c55fc8",
+      "openInNewTab": true,
+      "theme": "emerald",
+      "actionLabel": "학습 시작하기",
+      "isLive": false
+    },
+    {
+      "id": "grammar",
+      "title": "하우스픽 그래머",
+      "subtitle": "문장 구조 · 패턴 스피킹 훈련",
+      "url": "",
+      "openInNewTab": true,
+      "theme": "indigo",
+      "actionLabel": "학습 시작하기",
+      "isLive": false
+    },
+    {
+      "id": "reading",
+      "title": "하우스픽 리딩",
+      "subtitle": "단계별 스토리 읽기 · 어휘 훈련",
+      "url": "",
+      "openInNewTab": true,
+      "theme": "amber",
+      "actionLabel": "학습 시작하기",
+      "isLive": false
+    },
+    {
+      "id": "live",
+      "title": "라이브 화상수업",
+      "subtitle": "선생님과 1:1 실시간 영상 수업실",
+      "url": "https://recoding-class.vercel.app/",
+      "openInNewTab": true,
+      "theme": "rose",
+      "actionLabel": "수업실 입장하기",
+      "isLive": true
+    }
+  ]
+};
 
     // ---------------- 상수 & 상태 관리 ----------------
     const STORAGE_CONFIG_KEY = 'howspeak_portal_config_v1';
@@ -731,53 +731,7 @@
     // ---------------- 배포용 코드 복사 / JSON 백업·복원 ----------------
     function copyDeployConfigCode() {
       const latest = collectSettingsFromForm();
-      const snippet = const DEFAULT_CONFIG = {
-  "notice": "오늘도 입이 기억할 때까지! 하우스픽 훈련을 시작해 볼까요?",
-  "teacherPin": "1234",
-  "apps": [
-    {
-      "id": "phonics",
-      "title": "하우스픽 파닉스",
-      "subtitle": "소리 · 단어 · 파닉스 집중 훈련",
-      "url": "https://gemini.google.com/share/1d929976e482?social_preview=true&skid=6c61644d-7e84-45cd-a3ae-87c157c55fc8",
-      "openInNewTab": true,
-      "theme": "emerald",
-      "actionLabel": "학습 시작하기",
-      "isLive": false
-    },
-    {
-      "id": "grammar",
-      "title": "하우스픽 그래머",
-      "subtitle": "문장 구조 · 패턴 스피킹 훈련",
-      "url": "",
-      "openInNewTab": true,
-      "theme": "indigo",
-      "actionLabel": "학습 시작하기",
-      "isLive": false
-    },
-    {
-      "id": "reading",
-      "title": "하우스픽 리딩",
-      "subtitle": "단계별 스토리 읽기 · 어휘 훈련",
-      "url": "",
-      "openInNewTab": true,
-      "theme": "amber",
-      "actionLabel": "학습 시작하기",
-      "isLive": false
-    },
-    {
-      "id": "live",
-      "title": "라이브 화상수업",
-      "subtitle": "선생님과 1:1 실시간 영상 수업실",
-      "url": "https://recoding-class.vercel.app/",
-      "openInNewTab": true,
-      "theme": "rose",
-      "actionLabel": "수업실 입장하기",
-      "isLive": true
-    }
-  ]
-};
-
+      const snippet = const snippet = `const DEFAULT_CONFIG = ${JSON.stringify(latest, null, 2)};`;
       const temp = document.createElement('textarea');
       temp.value = snippet;
       temp.style.position = 'fixed';
